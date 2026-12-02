@@ -335,19 +335,16 @@
       var btn = $('button[type="submit"]', f);
       var label = btn.innerHTML;
       btn.disabled = true; btn.textContent = T.sending;
-      fetch(f.getAttribute('data-post') || '/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encode(f) })
-        .then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          var card = f.closest('.form-card');
-          card.classList.add('is-done');
-          var h = $('.form-success h3', card);
-          if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
-        })
-        .catch(function () {
-          // Second attempt: a normal form submission (Netlify handles it and shows the thank-you page).
-          f.removeAttribute('data-netlify-ajax');
-          f.submit();
-        });
+      // 1) Keep a copy in Netlify Forms in the background (errors are ignored on purpose).
+      try { fetch(f.getAttribute('data-post') || '/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encode(f) }).catch(function () {}); } catch (e) { /* ignore */ }
+      // 2) Go straight to WhatsApp with the filled-in message.
+      var waUrl = waLink(f);
+      var card = f.closest('.form-card');
+      card.classList.add('is-done');
+      $$('.wa-link', card).forEach(function (a) { a.setAttribute('href', waUrl); });
+      var h = $('.form-success h3', card);
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+      window.location.href = waUrl;
     });
   });
 })();
