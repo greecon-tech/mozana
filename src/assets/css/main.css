@@ -457,6 +457,31 @@ fieldset.field{border:0;margin:0 0 1.1rem;padding:0;min-width:0}
 .prose .table-wrap table{margin:0;min-width:34rem}
 .prose .table-wrap tr:last-child th,.prose .table-wrap tr:last-child td{border-bottom:0}
 .todo{background:#FFF1C2;color:#4D3800;padding:.05em .35em;border-radius:5px;font-style:normal;font-weight:600}
+.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:1.2rem}
+.crumbs a{color:var(--blue)}
+.prose .answer{background:#EAF6EE;border-left:5px solid var(--ok);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:1.1rem 1.4rem;margin:0 0 1.5rem}
+.prose .answer strong{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ok);margin-bottom:.3rem}
+.prose .answer p{margin:0;font-size:1.05rem}
+.prose ol{padding-left:1.4rem;margin-bottom:1rem}
+.faq-inline details{margin-bottom:.7rem}
+.cta-box{background:var(--navy);color:#fff;border-radius:var(--r);padding:1.8rem;margin:2.4rem 0}
+.cta-box h2{color:#fff;margin:0 0 .5rem;font-size:1.4rem}
+.cta-box p{color:#E3EFF8}
+.cta-box .btn-ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+.cta-box .btn-ghost:hover{background:#fff;color:var(--navy)}
+.src-note{font-size:.9rem;color:var(--muted);margin-top:1.6rem}
+.post-list{list-style:none;display:grid;gap:1rem;max-width:52rem}
+.post-card{background:var(--ice);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem 1.5rem}
+.post-card h2{font-size:1.25rem;margin-bottom:.5rem}
+.post-card h2 a{text-decoration:none;color:var(--navy)}
+.post-card h2 a:hover{text-decoration:underline}
+.post-card p{margin:0 0 .4rem;color:var(--muted)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:1rem;margin:0 0 1.5rem}
+.contact-card a:not(.btn){overflow-wrap:normal;word-break:normal}
+.contact-card{background:var(--ice);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem}
+.contact-card h2{font-size:1.1rem;margin:0 0 .4rem}
+.f-contact{margin-top:.8rem;font-size:.95rem}
+.f-contact a{color:#fff}
 .center-page{min-height:60vh;display:grid;place-items:center;text-align:center;padding-block:5rem}
 .center-page .container{max-width:40rem}
 .center-page .lead{margin:.9rem auto 0}
@@ -530,6 +555,7 @@ fieldset.field{border:0;margin:0 0 1.1rem;padding:0;min-width:0}
   .topbar .tb-more,.topbar a{display:none}
   .hero-visual{width:min(76%,290px)}
   .toc ol{columns:1}
+  .contact-grid{grid-template-columns:1fr}
 }
 @media (max-width:480px){
   .btn{white-space:normal;text-align:center}

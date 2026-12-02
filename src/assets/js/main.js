@@ -26,6 +26,8 @@
       cta: 'Kërkoni vizitën falas me këtë zgjedhje',
       disc: 'Ky është një orientim, jo vlerësim mjekësor. Vizita paraprake e konfirmon nevojën reale.',
       yourPick: 'Sipas zgjedhjes suaj, rekomandojmë:',
+      waHello: 'Përshëndetje Mozana! Sapo plotësova formularin në faqe:',
+      waFallback: 'Na shkruani direkt në WhatsApp.',
       sizeLabel: 'Madhësia e tekstit'
     },
     en: {
@@ -37,6 +39,8 @@
       consent: 'Please agree to the processing of your data so we can contact you.',
       sending: 'Sending…',
       error: 'We could not send your request. Please try again in a moment.',
+      waHello: 'Hello Mozana! I just filled in the form on your website:',
+      waFallback: 'Message us directly on WhatsApp.',
       sizeLabel: 'Text size'
     }
   }[lang] || {};
@@ -286,6 +290,31 @@
     });
     return p.toString();
   }
+  /* WhatsApp handoff: the filled-in form becomes a ready-to-send message */
+  function labelOf(el) {
+    var l = el.id && $('label[for="' + el.id + '"]', doc);
+    if (!l) { var fs = el.closest('fieldset'); l = fs && $('legend', fs); }
+    if (!l) return el.name;
+    var c = l.cloneNode(true);
+    $$('.opt,.hint', c).forEach(function (n) { n.textContent = ''; });
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function waLink(f) {
+    var num = f.getAttribute('data-wa') || '355682943495';
+    var skip = { 'form-name': 1, 'page': 1, 'bot-field': 1 };
+    var groups = {}, order = [];
+    $$('input,select,textarea', f).forEach(function (el) {
+      if (!el.name || skip[el.name] || el.getAttribute('data-v') === 'consent') return;
+      if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+      var v = (el.value || '').trim(); if (!v) return;
+      var k = labelOf(el);
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(v.slice(0, 400));
+    });
+    var lines = [T.waHello];
+    order.forEach(function (k) { lines.push(k + ': ' + groups[k].join(', ')); });
+    return 'https://wa.me/' + num + '?text=' + encodeURIComponent(lines.join('\n'));
+  }
   $$('form[data-netlify-ajax]').forEach(function (f) {
     $$('input,select,textarea', f).forEach(function (el) {
       el.addEventListener('input', function () { clearErr(el); });
@@ -300,21 +329,26 @@
       var btn = $('button[type="submit"]', f);
       var label = btn.innerHTML;
       btn.disabled = true; btn.textContent = T.sending;
-      fetch(f.getAttribute('data-post') || '/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encode(f) })
-        .then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          var card = f.closest('.form-card');
+      var waUrl = waLink(f);
+      var done = function (ok) {
+        var card = f.closest('.form-card');
+        if (ok) {
           card.classList.add('is-done');
           var h = $('.form-success h3', card);
           if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
-        })
-        .catch(function () {
+          $$('.wa-link', card).forEach(function (a) { a.setAttribute('href', waUrl); });
+          if (f.getAttribute('data-wa')) window.setTimeout(function () { window.location.href = waUrl; }, 900);
+        } else {
           btn.disabled = false; btn.innerHTML = label;
           if (status) {
             status.classList.add('is-error');
-            status.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>' + T.error + '</span>';
+            status.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>' + T.error + (f.getAttribute('data-wa') ? ' <a href="' + waUrl + '">' + T.waFallback + '</a>' : '') + '</span>';
           }
-        });
+        }
+      };
+      fetch(f.getAttribute('data-post') || '/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encode(f) })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); done(true); })
+        .catch(function () { done(false); });
     });
   });
 })();
