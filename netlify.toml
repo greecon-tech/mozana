@@ -1,0 +1,12 @@
+# Netlify configuration for Mozana
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Site-wide variables read by scripts/build.mjs (override in Netlify UI → Site settings → Environment):
+#   SITE_URL        canonical origin, e.g. https://mozana.al   (Netlify sets URL automatically)
+#   ALLOW_INDEXING  "true" to let search engines index the site (default: false = noindex until launch)
+#   WAITLIST_SPOTS  number of founding-family places shown on the site (default 10)
