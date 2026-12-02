@@ -18,6 +18,7 @@
       phone: 'Shkruani një numër telefoni të vlefshëm (p.sh. +355 69 000 0000).',
       email: 'Shkruani një email të vlefshëm ose lëreni bosh.',
       emailReq: 'Shkruani një email të vlefshëm.',
+      contact: 'Shkruani telefonin ose emailin, që t’ju kontaktojmë.',
       consent: 'Ju lutemi pranoni përpunimin e të dhënave për t’ju kontaktuar.',
       sending: 'Po dërgohet…',
       error: 'Dërgimi nuk u krye. Ju lutemi provoni përsëri pas pak.',
@@ -36,6 +37,7 @@
       phone: 'Please enter a valid phone number (e.g. +355 69 000 0000).',
       email: 'Please enter a valid email or leave it empty.',
       emailReq: 'Please enter a valid email address.',
+      contact: 'Please enter a phone number or an email.',
       consent: 'Please agree to the processing of your data so we can contact you.',
       sending: 'Sending…',
       error: 'We could not send your request. Please try again in a moment.',
@@ -278,6 +280,10 @@
       else if (rule === 'required' && !v) fail(el, T.required);
       else if (rule === 'consent' && !v) fail(el, T.consent);
     });
+    if (f.hasAttribute('data-contact')) {
+      var ph = $('input[type="tel"]', f), em = $('input[type="email"]', f);
+      if (ph && em && !ph.value.trim() && !em.value.trim()) fail(ph, T.contact);
+    }
     if (first) first.focus();
     return ok;
   }
@@ -329,26 +335,19 @@
       var btn = $('button[type="submit"]', f);
       var label = btn.innerHTML;
       btn.disabled = true; btn.textContent = T.sending;
-      var waUrl = waLink(f);
-      var done = function (ok) {
-        var card = f.closest('.form-card');
-        if (ok) {
+      fetch(f.getAttribute('data-post') || '/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encode(f) })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          var card = f.closest('.form-card');
           card.classList.add('is-done');
           var h = $('.form-success h3', card);
           if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
-          $$('.wa-link', card).forEach(function (a) { a.setAttribute('href', waUrl); });
-          if (f.getAttribute('data-wa')) window.setTimeout(function () { window.location.href = waUrl; }, 900);
-        } else {
-          btn.disabled = false; btn.innerHTML = label;
-          if (status) {
-            status.classList.add('is-error');
-            status.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>' + T.error + (f.getAttribute('data-wa') ? ' <a href="' + waUrl + '">' + T.waFallback + '</a>' : '') + '</span>';
-          }
-        }
-      };
-      fetch(f.getAttribute('data-post') || '/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encode(f) })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); done(true); })
-        .catch(function () { done(false); });
+        })
+        .catch(function () {
+          // Second attempt: a normal form submission (Netlify handles it and shows the thank-you page).
+          f.removeAttribute('data-netlify-ajax');
+          f.submit();
+        });
     });
   });
 })();

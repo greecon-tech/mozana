@@ -376,7 +376,7 @@
       </ul>
     </div>
     <div class="form-card">
-      <form id="waitlist-form" name="kerkese" method="POST" action="/faleminderit/" data-wa="%WA_NUMBER%" data-netlify="true" netlify-honeypot="bot-field" data-netlify-ajax data-post="/" novalidate>
+      <form id="waitlist-form" name="kerkese" method="POST" action="/faleminderit/" data-contact data-netlify="true" netlify-honeypot="bot-field" data-netlify-ajax data-post="/" novalidate>
         <h3>Të dhënat tuaja</h3>
         <p class="sub">Plotësoni vetëm çfarë ju duhet. Ju kontaktojmë brenda ditës së punës.</p>
         <input type="hidden" name="form-name" value="kerkese">
@@ -384,9 +384,9 @@
         <p class="hp" aria-hidden="true"><label>Mos e plotësoni këtë fushë: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="row-2">
           <div class="field"><label for="f-name">Emri dhe mbiemri</label><input id="f-name" name="emri" type="text" autocomplete="name" required data-v="name" aria-describedby="e-name"><p class="err" id="e-name" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p></div>
-          <div class="field"><label for="f-phone">Telefon ose WhatsApp</label><input id="f-phone" name="telefoni" type="tel" inputmode="tel" autocomplete="tel" required data-v="phone" aria-describedby="e-phone"><p class="err" id="e-phone" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p></div>
+          <div class="field"><label for="f-phone">Telefon ose WhatsApp <span class="opt">(ose email më poshtë)</span></label><input id="f-phone" name="telefoni" type="tel" inputmode="tel" autocomplete="tel" data-v="phone?" aria-describedby="e-phone"><p class="err" id="e-phone" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p></div>
         </div>
-        <div class="field"><label for="f-email">Email <span class="opt">(opsionale)</span></label><input id="f-email" name="email" type="email" autocomplete="email" data-v="email" aria-describedby="e-email"><p class="err" id="e-email" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p></div>
+        <div class="field"><label for="f-email">Email <span class="opt">(ose telefon më sipër)</span></label><input id="f-email" name="email" type="email" autocomplete="email" data-v="email" aria-describedby="e-email"><p class="err" id="e-email" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p></div>
         <div class="row-2">
           <div class="field"><label for="f-city">Ku jeton prindi juaj?</label>
             <select id="f-city" name="qyteti" required data-v="required" aria-describedby="e-city"><option value="">Zgjidhni…</option><option>Tiranë</option><option>Durrës</option><option>Një qytet tjetër</option></select>
@@ -411,7 +411,7 @@
         <p class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Të dhënat dërgohen në mënyrë të sigurt dhe nuk ndahen me të tretë.</p>
       </form>
       <div class="form-status" role="alert"></div>
-      <div class="form-success" role="status"><div class="big"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div><h3>Faleminderit! Kërkesa u dërgua.</h3><p>Do t’ju kontaktojmë së shpejti. Nëse keni pyetje në mes, shkruani përsëri në këtë formular.</p><p>Po ju çojmë te WhatsApp që ta përfundoni bisedën me ne.</p><p><a class="btn btn-primary wa-link" href="https://wa.me/%WA_NUMBER%">Hap WhatsApp</a></p></div>
+      <div class="form-success" role="status"><div class="big"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div><h3>Faleminderit! Kërkesa u dërgua.</h3><p>Do t’ju kontaktojmë së shpejti. Nëse keni pyetje në mes, shkruani përsëri në këtë formular.</p></div>
     </div>
   </div>
 </section>
