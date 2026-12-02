@@ -11,7 +11,6 @@ const DIST = path.join(ROOT, 'dist');
 
 const SITE_URL = (process.env.SITE_URL || process.env.URL || 'https://mozana.al').replace(/\/+$/, '');
 const ALLOW = String(process.env.ALLOW_INDEXING || 'false').toLowerCase() === 'true';
-const SPOTS = String(process.env.WAITLIST_SPOTS || '10');
 const ROBOTS = ALLOW ? 'index,follow,max-image-preview:large' : 'noindex,nofollow';
 const NOINDEX_PAGES = new Set(['faleminderit/index.html', '404.html']);
 
@@ -103,7 +102,7 @@ for (const f of files) {
   if (f.endsWith('.html')) {
     let html = await include(await fs.readFile(path.join(SRC, f), 'utf8'));
     const noindex = NOINDEX_PAGES.has(norm);
-    html = applyCompany(html.replaceAll('%SITE_URL%', SITE_URL).replaceAll('%SPOTS%', SPOTS)
+    html = applyCompany(html.replaceAll('%SITE_URL%', SITE_URL)
       .replaceAll('%ROBOTS%', noindex ? 'noindex,nofollow' : ROBOTS));
     for (const [from, to] of Object.entries(assetMap)) html = html.replaceAll(from, to);
     // Safari/VoiceOver drops list semantics when CSS removes the bullets; make them explicit.
@@ -132,7 +131,7 @@ await fs.writeFile(path.join(DIST, 'robots.txt'), ALLOW
 const all = await walk(DIST);
 let total = 0; for (const f of all) total += (await fs.stat(path.join(DIST, f))).size;
 console.log(`[build] ${all.length} files, ${(total / 1024).toFixed(0)} KB → dist/`);
-console.log(`[build] SITE_URL=${SITE_URL} · indexing=${ALLOW ? 'ON' : 'OFF (noindex)'} · spots=${SPOTS}`);
+console.log(`[build] SITE_URL=${SITE_URL} · indexing=${ALLOW ? 'ON' : 'OFF (noindex)'}`);
 for (const [from, to] of Object.entries(assetMap)) console.log(`        ${from} → ${to}`);
 if (missing.size) {
   const list = [...missing].join(', ');

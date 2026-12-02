@@ -23,7 +23,7 @@
       error: 'Dërgimi nuk u krye. Ju lutemi provoni përsëri pas pak.',
       nothing: 'Zgjidhni çfarë ju shqetëson dhe do t’ju tregojmë nga të filloni.',
       hours: 'Orët e rekomanduara (orientuese)',
-      cta: 'Futuni në listën e pritjes me këtë zgjedhje',
+      cta: 'Kërkoni vizitën falas me këtë zgjedhje',
       disc: 'Ky është një orientim, jo vlerësim mjekësor. Vizita paraprake e konfirmon nevojën reale.',
       yourPick: 'Sipas zgjedhjes suaj, rekomandojmë:',
       sizeLabel: 'Madhësia e tekstit'

@@ -47,7 +47,6 @@ Kërkon Node 20+ (Netlify përdor Node 22, shih `netlify.toml`).
 |---|---|---|
 | `SITE_URL` | `https://mozana.al` | Adresa kanonike për `canonical`, `og:url`, sitemap. Nëse mungon, përdoret `URL` që vendos vetë Netlify. |
 | `ALLOW_INDEXING` | `true` | **Parazgjedhja është `false`** (noindex + `robots.txt` Disallow). Vendose `true` vetëm kur të hapet shërbimi zyrtarisht. |
-| `WAITLIST_SPOTS` | `10` | Numri i “vendeve për familjet e para” që shfaqet në faqe. Duhet të jetë i vërtetë. |
 | `COMPANY_NAME` | `Mozana sh.p.k.` | Emri ligjor i shoqërisë (faqet ligjore) |
 | `COMPANY_NIPT` | `L12345678A` | NIPT |
 | `COMPANY_ADDRESS` | `Rruga …, Tiranë` | Adresa e selisë |
@@ -69,7 +68,7 @@ Cilësimet lexohen vetë nga `netlify.toml` (`npm run build`, publish `dist`). S
 (ose zip-in e saj). Kjo nuk ekzekuton ndërtimin, pra variablat e ambientit nuk zbatohen; përdoret vetëm për ta parë faqen.
 
 **Pas publikimit (një herë):**
-1. *Forms*: nëse lista është bosh, aktivizo *Form detection* dhe ripublikoje. Pastaj *Form notifications* → shto njoftim me email për `waitlist`, `waitlist-en` dhe `caregiver`.
+1. *Forms*: nëse lista është bosh, aktivizo *Form detection* dhe ripublikoje. Pastaj *Form notifications* → shto njoftim me email për `kerkese`, `request-en` dhe `caregiver`.
 2. Provo secilin formular me një regjistrim të vërtetë dhe kontrollo që mbërrin.
 3. *Domain management* → lidh domenin; Netlify vendos HTTPS automatikisht.
 4. Vendos `SITE_URL`, të dhënat e shoqërisë dhe — kur të jesh gati — `ALLOW_INDEXING=true`, pastaj *Trigger deploy*.
