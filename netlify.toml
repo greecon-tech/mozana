@@ -6,6 +6,15 @@
 [build.environment]
   NODE_VERSION = "22"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Platform (accounts + matching) needs these in Netlify → Site configuration → Environment variables:
+#   SESSION_SECRET  random string, at least 32 characters (signs login cookies)
+#   ADMIN_EMAIL     email of the Mozana agency account (created on first login)
+#   ADMIN_PASSWORD  its initial password (use a long one, then keep it secret)
+
 # Site-wide variables read by scripts/build.mjs (override in Netlify UI → Site settings → Environment):
 #   SITE_URL        canonical origin, e.g. https://mozana.al   (Netlify sets URL automatically)
 #   ALLOW_INDEXING  "true" to let search engines index the site (default: false = noindex until launch)

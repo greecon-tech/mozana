@@ -3,6 +3,13 @@ import http from 'node:http';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import os from 'node:os';
+import { handle } from '../platform/lib/api.mjs';
+import { makeStore } from '../platform/lib/store.mjs';
+
+// Local dev for the platform API (production uses the Netlify Function + Netlify Blobs).
+const DEV_ENV = { MOZANA_DATA_DIR: process.env.MOZANA_DATA_DIR || path.join(os.tmpdir(), 'mozana-dev-data'), SESSION_SECRET: process.env.SESSION_SECRET || 'dev-only-secret-dev-only-secret-12345', ADMIN_EMAIL: process.env.ADMIN_EMAIL || 'admin@mozana.local', ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'Admin-local-pass-123' };
+const devStore = await makeStore(DEV_ENV);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const PORT = Number(process.env.PORT || 8888);
@@ -24,6 +31,13 @@ try { rules = parseHeaders(await fs.readFile(path.join(ROOT, '_headers'), 'utf8'
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   let p = decodeURIComponent(url.pathname);
+  if (url.pathname.startsWith('/api/')) {
+    const chunks = []; for await (const c of req) chunks.push(c);
+    const body = chunks.length ? Buffer.concat(chunks) : undefined;
+    const r = await handle(new Request('http://localhost:' + PORT + req.url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : body }), { env: DEV_ENV, store: devStore, ip: req.socket.remoteAddress });
+    const headers = {}; r.headers.forEach((v, k) => { headers[k] = v; });
+    res.writeHead(r.status, headers); res.end(Buffer.from(await r.arrayBuffer())); return;
+  }
   const send = async (status, file) => {
     const h = {};
     for (const r of rules) if (toRe(r.pattern).test(p)) Object.assign(h, r.headers);

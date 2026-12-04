@@ -7,12 +7,16 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
-    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "test": "node --test platform/test/platform.test.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.2.0"
   }
 }

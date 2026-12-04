@@ -108,3 +108,26 @@ dist/           dalja e ndërtimit (nuk futet në git)
 ```
 
 Ndërtuesi vendos emrin e skedarëve CSS/JS me hash (cache 1 vit), gjeneron `sitemap.xml` me `hreflang` dhe `robots.txt`.
+
+
+---
+
+## 7. Platforma (`/platforma/`): llogari për familje, kujdestarë dhe agjencinë
+
+Një aplikacion me tre hapësira pune: **familje** (profili i prindit, nevojat, orari javor), **kujdestar/e** (aftësitë, zonat, gjuhët, disponueshmëria, pranon ose refuzon propozime) dhe **agjencia Mozana** (verifikimi në 6 hapa, përputhja, optimizimi, orari javor, ndarjet, CSV).
+
+**Ndërtimi:** faqe statike + Netlify Function (`netlify/functions/api.mjs`) + Netlify Blobs për të dhënat. Logjika është te `platform/lib/`.
+
+**Variablat e detyrueshme te Netlify** (pa to platforma tregon “po përgatitet”):
+
+| Variabla | Çfarë është |
+|---|---|
+| `SESSION_SECRET` | varg i rastësishëm i gjatë, të paktën 32 shkronja (nënshkruan cookie-n e hyrjes) |
+| `ADMIN_EMAIL` | emaili i llogarisë së agjencisë (krijohet në hyrjen e parë) |
+| `ADMIN_PASSWORD` | fjalëkalimi fillestar i agjencisë (i gjatë dhe sekret) |
+
+**Algoritmi i përputhjes** (i shpjegueshëm, vendos gjithmonë njeriu): kufizime të forta (kujdestar i verifikuar plotësisht, gjinia nëse kërkohet e domosdoshme, orare të zgjedhura), pastaj pikë 0-100: orari 35, aftësitë 25 (aftësitë kyçe peshojnë dyfish), afërsia 15, gjuha 10, përvoja 5, kapaciteti 5, preferencat 5. Plani për një familje zgjidh me më pak kujdestarë të ndryshëm (vazhdimësia e kujdesit), respekton kapacitetin javor dhe nuk dyfishon orare; optimizuesi i përgjithshëm nis nga familjet më të vështira. Qendrat e zonave janë të përafërta dhe përdoren vetëm për rendit afërsinë.
+
+**Testet:** `npm test` (algoritmi dhe API). Për ta provuar lokalisht: `npm run dev` (përdor të dhëna të përkohshme dhe llogari agjencie `admin@mozana.local`).
+
+**Privatësia:** nuk mbahen të dhëna shëndetësore dhe nuk ngarkohen dokumente. Kujdestari e sheh adresën e familjes vetëm pasi ndarja konfirmohet. Përdoruesi mund t’i shkarkojë ose t’i fshijë të dhënat. Para përdorimit real kërkohet shqyrtim juridik (të dhëna personale, kontrata me kujdestarët) dhe regjistrimi te autoriteti i mbrojtjes së të dhënave sipas nevojës.

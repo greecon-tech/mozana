@@ -12,7 +12,7 @@ const DIST = path.join(ROOT, 'dist');
 const SITE_URL = (process.env.SITE_URL || 'https://mozanaservices.com').replace(/\/+$/, '');
 const ALLOW = String(process.env.ALLOW_INDEXING || 'true').toLowerCase() === 'true';
 const ROBOTS = ALLOW ? 'index,follow,max-image-preview:large' : 'noindex,nofollow';
-const NOINDEX_PAGES = new Set(['faleminderit/index.html', '404.html']);
+const NOINDEX_PAGES = new Set(['faleminderit/index.html', '404.html', 'platforma/index.html']);
 
 // Company / contact details shown on legal pages. Never invented: if a value is not provided, the page shows a
 // visible "to be completed" marker and a production build (ALLOW_INDEXING=true) refuses to finish.
@@ -144,7 +144,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
   pages.sort().map((p) => `  <url>\n    <loc>${urlOf(p)}</loc>${alt(p)}\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${p === 'index.html' || p === 'blog/index.html' ? 'weekly' : 'monthly'}</changefreq>\n    <priority>${p === 'index.html' ? '1.0' : (p === 'kontakt/index.html' || p === 'blog/index.html' ? '0.8' : '0.6')}</priority>\n  </url>`).join('\n') + '\n</urlset>\n';
 await fs.writeFile(path.join(DIST, 'sitemap.xml'), sitemap);
 await fs.writeFile(path.join(DIST, 'robots.txt'), ALLOW
-  ? `User-agent: *\nAllow: /\nDisallow: /faleminderit/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+  ? `User-agent: *\nAllow: /\nDisallow: /faleminderit/\nDisallow: /platforma/\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
   : `# Site not yet open for indexing (set ALLOW_INDEXING=true to enable)\nUser-agent: *\nDisallow: /\n`);
 
 // llms.txt: a short machine-readable summary for AI assistants
